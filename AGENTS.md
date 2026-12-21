@@ -36,7 +36,6 @@ and `gettsim`.
 ```bash
 # Run tests
 pixi run -e py314 tests
-pixi run -e py314 tests -n 7          # parallel
 
 # Run a single test
 pixi run -e py314 tests -k "test_end_to_end"
@@ -55,7 +54,7 @@ Before finishing any task that modifies code, always run these two verification 
 order:
 
 1. `pixi run prek run --all-files` (quality checks incl. ty type checking)
-1. `pixi run -e py314 tests -n 7` (full test suite)
+1. `pixi run -e py314 tests` (full test suite; one suite at a time)
 
 ## Architecture
 
