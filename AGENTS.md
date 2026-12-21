@@ -1,6 +1,23 @@
-@.ai-instructions/profiles/tier-a.md @.ai-instructions/modules/pandas.md
+@.ai-instructions/AGENTS.md
 
 # gettsim-personas
+
+## Shared standards
+
+Project tier: A (full).
+
+These files bind as much as this one. Read every matching row before your first edit,
+test or review in that area, unless its text is already in your context: Claude Code
+loads the `@` file above by itself, Codex does not. Name the files you read in your
+final report and in any handoff.
+
+| Before you work on                                                        | Read in full                           |
+| ------------------------------------------------------------------------- | -------------------------------------- |
+| Anything in this repository                                               | `.ai-instructions/AGENTS.md`           |
+| Equations, probability laws, numerical tolerances                         | `.ai-instructions/modules/math.md`     |
+| Functions combined by dags: argument names, removed or replaced functions | `.ai-instructions/modules/dags.md`     |
+| Type aliases, exception classes, `@beartype` or its errors, `__init__.py` | `.ai-instructions/modules/beartype.md` |
+| pandas code                                                               | `.ai-instructions/modules/pandas.md`   |
 
 ## Overview
 
@@ -19,7 +36,6 @@ and `gettsim`.
 ```bash
 # Run tests
 pixi run -e py314 tests
-pixi run -e py314 tests -n 7          # parallel
 
 # Run a single test
 pixi run -e py314 tests -k "test_end_to_end"
@@ -38,7 +54,7 @@ Before finishing any task that modifies code, always run these two verification 
 order:
 
 1. `pixi run prek run --all-files` (quality checks incl. ty type checking)
-1. `pixi run -e py314 tests -n 7` (full test suite)
+1. `pixi run -e py314 tests` (full test suite; one suite at a time)
 
 ## Architecture
 
